@@ -692,6 +692,7 @@ function init() {
 
   // Task module (tasks 4.1-4.7).
   restoreTasks();
+  document.getElementById('task-sort').addEventListener('click', toggleTaskSortDir);
   document.getElementById('task-add').addEventListener('click', function () {
     addTask(document.getElementById('task-input').value);
     document.getElementById('task-input').value = '';

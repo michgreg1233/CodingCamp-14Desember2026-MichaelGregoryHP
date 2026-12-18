@@ -1,0 +1,75 @@
+{
+  "pbtResults": {
+    "1. Write bug condition exploration test": {
+      "status": "passed",
+      "failingExample": "Counterexamples on unfixed code confirming the bug condition (Requirements 1.1-1.4): (1) static wiring check (.kiro/specs/sort-button-bugfix/checks/static-wiring-check.ps1) reports FAIL for task-sort - no getElementById('task-sort')...addEventListener('click', ...) binding exists in js/app.js - while PASS bindings are found for theme-toggle, timer-start, timer-stop, timer-reset, task-add, and link-add; the only getElementById('task-sort') is inside renderTaskSortButton(), which never binds a listener. (2) Reproduction check (.kiro/specs/sort-button-bugfix/checks/dom-reproduction-check.js, run with node; same assertions as checks/console-reproduction.js): with dashboard.tasks seeded to [\"Write report\",\"Buy milk\",\"Call dentist\"] and init() executed, clicking #task-sort leaves order=[\"Buy milk\",\"Call dentist\",\"Write report\"], label stays \"Sort A-Z\", aria-pressed stays \"false\", and dashboard.tasksSort stays null - no reversal, label flip, aria update, or persistence (violates expected behavior 2.1-2.4). (3) Involution probe (.kiro/specs/sort-button-bugfix/checks/console-involution-probe.js / dom-reproduction-check.js) PASSES: direct calls toggleTaskSortDir(); toggleTaskSortDir(); restore order [\"Buy milk\",\"Call dentist\",\"Write report\"], label \"Sort A-Z\", and direction asc, and an empty-list toggle still flips label and dashboard.tasksSort - isolating the defect to missing event wiring, not broken toggle machinery. PBT status: passed (the exploration test failed as expected, confirming the bug exists); full outputs recorded in .kiro/specs/sort-button-bugfix/checks/RESULTS-task1.md.",
+      "lastRunTimestamp": 1797610427909
+    },
+    "2. Write preservation property tests (BEFORE implementing fix)": {
+      "status": "passed",
+      "lastRunTimestamp": 1797610704560
+    },
+    "3.2 Verify bug condition exploration test now passes": {
+      "status": "passed",
+      "lastRunTimestamp": 1797610935183
+    },
+    "3.3 Verify preservation tests still pass": {
+      "status": "passed",
+      "lastRunTimestamp": 1797610857261
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "d9c1ee42-b8e6-4134-a10d-4d65742e8bea",
+        "chatSessionId": "sess_e99bb616-8f38-4879-b5c6-9fd70a146d7c",
+        "timestamp": 1797610289911
+      },
+      {
+        "executionId": "d9c1ee42-b8e6-4134-a10d-4d65742e8bea",
+        "chatSessionId": "sess_e99bb616-8f38-4879-b5c6-9fd70a146d7c",
+        "timestamp": 1797610439748
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "30010167-adc5-419d-bac2-03bce14563f1",
+        "chatSessionId": "sess_19f97e4b-b86d-4038-b347-cca222cf4ec1",
+        "timestamp": 1797610506347
+      }
+    ],
+    "3. Fix for the dead sort button (#task-sort click does nothing)": [
+      {
+        "executionId": "2a8e4a1d-afad-4493-9bd1-bbc8cdb6990b",
+        "chatSessionId": "sess_16d9e11a-7f9b-4b2c-a7cc-63b707cf0c65",
+        "timestamp": 1797610756997
+      },
+      {
+        "executionId": "2a8e4a1d-afad-4493-9bd1-bbc8cdb6990b",
+        "chatSessionId": "sess_16d9e11a-7f9b-4b2c-a7cc-63b707cf0c65",
+        "timestamp": 1797610945731
+      }
+    ],
+    "3.1 Implement the fix": [
+      {
+        "executionId": "2a8e4a1d-afad-4493-9bd1-bbc8cdb6990b",
+        "chatSessionId": "sess_16d9e11a-7f9b-4b2c-a7cc-63b707cf0c65",
+        "timestamp": 1797610945366
+      }
+    ],
+    "3.2 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "2a8e4a1d-afad-4493-9bd1-bbc8cdb6990b",
+        "chatSessionId": "sess_16d9e11a-7f9b-4b2c-a7cc-63b707cf0c65",
+        "timestamp": 1797610945495
+      }
+    ],
+    "3.3 Verify preservation tests still pass": [
+      {
+        "executionId": "2a8e4a1d-afad-4493-9bd1-bbc8cdb6990b",
+        "chatSessionId": "sess_16d9e11a-7f9b-4b2c-a7cc-63b707cf0c65",
+        "timestamp": 1797610945628
+      }
+    ]
+  }
+}

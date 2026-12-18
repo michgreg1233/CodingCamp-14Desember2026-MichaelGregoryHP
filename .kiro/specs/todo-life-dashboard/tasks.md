@@ -48,8 +48,8 @@ This plan implements the static, dependency-free Dashboard described in the desi
   - [x] 7.4 Exercise persistence round trip per Property 3: reload after each mutation of tasks, links, sort direction, and theme, and confirm each value is restored. _Requirements: 3.5, 3.6, 3.13, 3.14, 4.3, 4.4, 4.5, 4.6, 5.3, 5.4_
   - [x] 7.5 Check the browser console stays error-free across all flows in Chrome, Firefox, Edge, and Safari, and confirm the `css/` and `js/` single-file layout with no frameworks or backend. _Requirements: 6.1, 6.2, 6.4_
 
-- [ ] 8. Deployment checkpoint
-  - [ ] 8.1 Deploy to GitHub Pages and re-run the checklist items from task 7 against the deployed URL, confirming persistence and timer restore still work in each browser. _Requirements: 6.4, 3.6, 4.6, 5.4_
+- [x] 8. Deployment checkpoint
+  - [x] 8.1 Deploy to GitHub Pages and re-run the checklist items from task 7 against the deployed URL, confirming persistence and timer restore still work in each browser. _Requirements: 6.4, 3.6, 4.6, 5.4_
 
 ## Notes
 
