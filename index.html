@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To Do Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="greeting-section">
+    <p id="clock-date"></p>
+    <h1 id="clock-time"></h1>
+    <p id="greeting-text"></p>
+    <button id="theme-toggle" type="button">Toggle theme</button>
+  </header>
+
+  <main>
+    <section id="timer-section">
+      <h2>Focus Timer</h2>
+      <p id="timer-display">25:00</p>
+      <p id="timer-notice" hidden>Focus session complete!</p>
+      <button id="timer-start" type="button">Start</button>
+      <button id="timer-stop" type="button">Stop</button>
+      <button id="timer-reset" type="button">Reset</button>
+    </section>
+
+    <section id="tasks-section">
+      <h2>To-Do Tasks</h2>
+      <input id="task-input" type="text" placeholder="New task" />
+      <button id="task-add" type="button">Add</button>
+      <button id="task-sort" type="button">Sort A–Z</button>
+      <p id="task-feedback" role="status" aria-live="polite"></p>
+      <ul id="task-list"></ul>
+    </section>
+
+    <section id="links-section">
+      <h2>Quick Links</h2>
+      <input id="link-name" type="text" placeholder="Name" />
+      <input id="link-url" type="text" placeholder="URL" />
+      <button id="link-add" type="button">Add</button>
+      <div id="link-grid"></div>
+    </section>
+  </main>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
